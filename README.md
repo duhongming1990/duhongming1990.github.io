@@ -29,9 +29,20 @@ docs/                      站点自己的页面（首页、bytebytego、IDEA）
 .vitepress/blog.ts         从 blog 目录树读取文章标题、摘要、子页面
 scripts/site.ts            把 docs/ 与 blog 文章合并到临时目录（SITE_SRC_DIR）
 scripts/build.ts           构建入口：staging + vitepress build → _site/
+.vitepress/theme/          默认主题 + Comments.vue（giscus 评论）
 .github/workflows/pages.yml  CI：checkout blog → 构建 → GitHub Pages
 vs/                        各模型生成的对比页（静态 HTML，构建后原样拷到 /vs/）
 ```
+
+## 评论
+
+页面评论用 [giscus](https://giscus.app)：每个页面的路径对应本仓库里的一个 GitHub Discussion
+（分类 `Announcements`）。配置在 `.vitepress/theme/giscus.ts`，组件
+`.vitepress/theme/Comments.vue` 由 `.vitepress/theme/index.ts` 挂在每个内容页底部。
+
+需要在本仓库上安装 [giscus app](https://github.com/apps/giscus)（Install → 选择
+`duhongming1990.github.io`），否则控件能显示但发不了评论。单个页面不想带评论区，在它的
+front matter 里写 `comments: false`，生成的博客列表页就是这样。
 
 ## 发布
 

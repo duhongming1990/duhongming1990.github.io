@@ -1,0 +1,23 @@
+/* The comment area closes the page below its pager. */
+.comments {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.comments-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.comments-hint {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--vp-c-text-2);
+}
+
+.comments-holder {
+  min-height: 6rem;
+}

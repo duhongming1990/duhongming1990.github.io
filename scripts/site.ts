@@ -41,6 +41,11 @@ function lastCommit(blogDir: string, path: string): string {
 
 function blogIndex(articles: { slug: string; title: string; summary: string; date: string }[]): string {
   const lines = [
+    '---',
+    // The list is a table of contents, not a page to discuss.
+    'comments: false',
+    '---',
+    '',
     '# 博客',
     '',
     `这里的文章同步自 [${BLOG_REPO}](https://github.com/${BLOG_REPO})：构建站点时从博客仓库取源码渲染，`
