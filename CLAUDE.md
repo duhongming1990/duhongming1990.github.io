@@ -20,10 +20,14 @@ docs/                    pages this repository owns (home, bytebytego, IDEA)
 .vitepress/blog.ts       reads article titles, summaries and sub-pages from a tree
 scripts/site.ts          stages docs/ + the blog checkout into a temp dir (SITE_SRC_DIR)
 scripts/build.ts         build entrypoint: stage, then `vitepress build` into _site/
+scripts/feed.ts          Atom feed of the articles (written to _site/feed.xml at build time)
 .vitepress/theme/        default theme extended with Comments.vue (giscus)
 .github/workflows/pages.yml  CI: check out the blog, build, deploy to Pages
 vs/                      per-model comparison HTML pages, copied to /vs/ after the build
 ```
+
+- `scripts/feed.ts` renders the Atom feed from the same `articles.json`; `feed.xml`
+  is part of the published site, so new articles show up in it after a rebuild.
 
 **Key flow:** `scripts/build.ts` → `scripts/site.ts` copies `docs/` and every
 `<article>/README.md` of the blog checkout into a temporary tree, writes

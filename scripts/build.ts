@@ -5,8 +5,9 @@
 //   --blog   blog checkout to publish (default $BLOG_SRC or ../blog)
 //   --dev    run the VitePress dev server on the staged tree instead
 //   --keep   keep the staged tree after the build, and print its path
-import { cpSync, existsSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { renderFeed, type FeedArticle } from './feed'
 import { stageSite } from './site'
 
 const argv = process.argv.slice(2)
@@ -34,6 +35,14 @@ if (!dev && result.exitCode === 0) {
     cpSync(comparison, join(resolve('_site'), 'vs'), { recursive: true })
     console.log('copied vs/ into _site/vs')
   }
+
+  // The Atom feed of the articles, from the metadata the staging wrote.
+  const articles = JSON.parse(
+    readFileSync(join(stage, 'blog', 'articles.json'), 'utf8'),
+  ) as FeedArticle[]
+  const origin = process.env.SITE_ORIGIN ?? 'https://blog.duhongming.top'
+  writeFileSync(join(resolve('_site'), 'feed.xml'), renderFeed(articles, origin))
+  console.log(`wrote _site/feed.xml with ${articles.length} article(s)`)
 }
 
 // A dev server cannot start without a staged tree, but its run does not end here.

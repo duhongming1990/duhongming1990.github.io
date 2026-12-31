@@ -34,6 +34,12 @@ scripts/build.ts           构建入口：staging + vitepress build → _site/
 vs/                        各模型生成的对比页（静态 HTML，构建后原样拷到 /vs/）
 ```
 
+## 订阅
+
+`https://blog.duhongming.top/feed.xml` 是博客文章的 Atom 订阅源：`scripts/feed.ts` 按暂存出的
+`articles.json` 生成，`scripts/build.ts` 在构建完成后写入 `_site/feed.xml`（最多 20 篇，新的在前）。
+每页 `<head>` 有一条 `<link rel="alternate" type="application/atom+xml">`，页脚也有 RSS 入口。
+
 ## 评论
 
 页面评论用 [giscus](https://giscus.app)：每个页面的路径对应本仓库里的一个 GitHub Discussion

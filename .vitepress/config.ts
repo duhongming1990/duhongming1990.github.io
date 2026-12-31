@@ -71,6 +71,8 @@ export default defineConfig({
   },
   sitemap: { hostname: origin },
   head: [
+    // Lets readers and aggregators find the feed from any page.
+    ['link', { rel: 'alternate', type: 'application/atom+xml', title: '杜莱恩特 · 博客', href: '/feed.xml' }],
     ['meta', { name: 'og:site_name', content: '杜莱恩特' }],
     ['meta', { name: 'og:type', content: 'website' }],
     ['meta', { name: 'twitter:card', content: 'summary' }],
@@ -114,7 +116,7 @@ export default defineConfig({
       { icon: brand(siWechat), link: 'https://mp.weixin.qq.com/s/pHWh1347Q-FHs8yB76TesA', ariaLabel: '微信公众号' },
     ],
     footer: {
-      message: `本站源码：<a href="${siteRepo}">duhongming1990.github.io</a> · 文章源码：<a href="${blogRepo}">blog</a>`,
+      message: `本站源码：<a href="${siteRepo}">duhongming1990.github.io</a> · 文章源码：<a href="${blogRepo}">blog</a> · <a href="/feed.xml" target="_blank">RSS</a>`,
       copyright: 'Copyright © 2026 杜莱恩特',
     },
   },
