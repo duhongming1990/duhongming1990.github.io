@@ -5,8 +5,8 @@
 //   --blog   blog checkout to publish (default $BLOG_SRC or ../blog)
 //   --dev    run the VitePress dev server on the staged tree instead
 //   --keep   keep the staged tree after the build, and print its path
-import { rmSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { cpSync, existsSync, rmSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { stageSite } from './site'
 
 const argv = process.argv.slice(2)
@@ -25,6 +25,16 @@ const result = Bun.spawnSync(['bunx', '--bun', 'vitepress', dev ? 'dev' : 'build
   stdout: 'inherit',
   stderr: 'inherit',
 })
+
+// The per-model comparison pages are plain HTML with their own topics.js: they
+// are not VitePress pages, they are copied in next to the built site.
+if (!dev && result.exitCode === 0) {
+  const comparison = resolve('vs')
+  if (existsSync(comparison)) {
+    cpSync(comparison, join(resolve('_site'), 'vs'), { recursive: true })
+    console.log('copied vs/ into _site/vs')
+  }
+}
 
 // A dev server cannot start without a staged tree, but its run does not end here.
 if (!dev && !flag('keep')) rmSync(stage, { recursive: true, force: true })

@@ -21,7 +21,7 @@ docs/                    pages this repository owns (home, bytebytego, IDEA)
 scripts/site.ts          stages docs/ + the blog checkout into a temp dir (SITE_SRC_DIR)
 scripts/build.ts         build entrypoint: stage, then `vitepress build` into _site/
 .github/workflows/pages.yml  CI: check out the blog, build, deploy to Pages
-vs/                      per-model comparison HTML pages (outside the VitePress build)
+vs/                      per-model comparison HTML pages, copied to /vs/ after the build
 ```
 
 **Key flow:** `scripts/build.ts` → `scripts/site.ts` copies `docs/` and every
@@ -53,7 +53,9 @@ No build step beyond VitePress; nothing to lint.
   and `*.key`: nothing private reaches the published site.
 - Pages this repository owns go in `docs/`; add a `nav` entry in
   `.vitepress/config.ts` for anything that should be reachable.
-- `vs/` is not part of the build; those pages are compared locally only.
+- `vs/` is plain HTML with its own `topics.js`: `scripts/build.ts` copies it to
+  `_site/vs/` after the VitePress build, and the nav links to it with `target="_self"`
+  because it is not a route of the VitePress app.
 
 ## Publishing
 

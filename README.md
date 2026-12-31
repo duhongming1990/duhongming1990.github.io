@@ -30,7 +30,7 @@ docs/                      站点自己的页面（首页、bytebytego、IDEA）
 scripts/site.ts            把 docs/ 与 blog 文章合并到临时目录（SITE_SRC_DIR）
 scripts/build.ts           构建入口：staging + vitepress build → _site/
 .github/workflows/pages.yml  CI：checkout blog → 构建 → GitHub Pages
-vs/                        各模型生成的对比页（静态 HTML，不参与 VitePress 构建）
+vs/                        各模型生成的对比页（静态 HTML，构建后原样拷到 /vs/）
 ```
 
 ## 发布

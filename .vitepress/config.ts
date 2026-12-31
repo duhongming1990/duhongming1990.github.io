@@ -83,6 +83,9 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '博客', link: '/blog/' },
+      // The comparison pages are copied in after the build, not VitePress routes:
+      // the link has to be a full page load.
+      { text: 'AI 对比', link: '/vs/', target: '_self' },
       { text: 'bytebytego', link: '/bytebytego' },
       { text: 'IDEA', link: '/IDEA' },
     ],

@@ -19,5 +19,5 @@ features:
   - title: 技术笔记
     details: ByteByteGo 风格的系统设计笔记，以及 IntelliJ IDEA 使用技巧。
   - title: AI 模型输出对比
-    details: 同一主题下不同模型生成的页面并排对比，见仓库的 vs/ 目录。
+    details: 同一主题下不同模型生成的页面并排对比，见 <a href="/vs/" target="_self">对比页</a>。
 ---
