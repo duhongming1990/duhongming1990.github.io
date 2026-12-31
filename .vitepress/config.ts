@@ -14,7 +14,7 @@ import { shortTitle, type BlogArticle } from './blog'
 
 const srcDir = resolve(process.env.SITE_SRC_DIR ?? 'docs')
 const outDir = resolve(process.env.SITE_OUT_DIR ?? '_site')
-const origin = (process.env.SITE_ORIGIN ?? 'https://duhongming1990.github.io').replace(/\/?$/, '')
+const origin = (process.env.SITE_ORIGIN ?? 'https://blog.duhongming.top').replace(/\/?$/, '')
 const base = process.env.SITE_BASE ?? '/'
 
 const siteRepo = 'https://github.com/duhongming1990/duhongming1990.github.io'

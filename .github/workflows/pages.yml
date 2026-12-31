@@ -1,4 +1,4 @@
-# Builds https://duhongming1990.github.io/ and publishes it to GitHub Pages:
+# Builds https://blog.duhongming.top/ and publishes it to GitHub Pages:
 # this repository's pages (docs/) and the articles of duhongming1990/blog, which
 # are checked out and staged at build time (scripts/site.ts). No article is ever
 # committed here.
@@ -28,7 +28,7 @@ env:
   BUN_VERSION: "1.5.0"
   BLOG_REPO: duhongming1990/blog
   BLOG_REF: main
-  SITE_ORIGIN: https://duhongming1990.github.io
+  SITE_ORIGIN: https://blog.duhongming.top
 
 jobs:
   check:
