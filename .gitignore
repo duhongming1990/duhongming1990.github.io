@@ -10,3 +10,6 @@ blog/
 # leftovers of the MkDocs setup this site used before VitePress
 .venv/
 site/
+
+# Python bytecode left over from ad-hoc scripts
+__pycache__/
