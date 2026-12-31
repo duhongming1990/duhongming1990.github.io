@@ -54,6 +54,9 @@ No build step beyond VitePress; nothing to lint.
   and `*.key`: nothing private reaches the published site.
 - Pages this repository owns go in `docs/`; add a `nav` entry in
   `.vitepress/config.ts` for anything that should be reachable.
+- Community accounts (CSDN, 微博, 哔哩哔哩, 公众号) appear twice: as `themeConfig.socialLinks`
+  in `.vitepress/config.ts` (marks from `simple-icons`) and as links on `docs/about.md`.
+  Change both together.
 - Comments are on for every content page. A page opts out with `comments: false`
   in its front matter (the generated blog index does); the widget is giscus, one
   GitHub Discussion per page path, configured in `.vitepress/theme/giscus.ts`.

@@ -9,6 +9,7 @@
 // out of a checkout of duhongming1990/blog into the staged tree before the build.
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { siBilibili, siCsdn, siSinaweibo, siWechat } from 'simple-icons'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import { shortTitle, type BlogArticle } from './blog'
 
@@ -19,6 +20,14 @@ const base = process.env.SITE_BASE ?? '/'
 
 const siteRepo = 'https://github.com/duhongming1990/duhongming1990.github.io'
 const blogRepo = 'https://github.com/duhongming1990/blog'
+
+// The default theme only ships GitHub, X and a few others. The community accounts
+// are drawn from simple-icons, so each link carries its own mark.
+function brand({ title, path }: { title: string; path: string }): { svg: string } {
+  return {
+    svg: `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>${title}</title><path d="${path}" fill="currentColor"/></svg>`,
+  }
+}
 
 // Written by scripts/site.ts next to the staged articles: the index and the
 // sidebar are ordered by it (newest first).
@@ -88,6 +97,7 @@ export default defineConfig({
       { text: 'AI 对比', link: '/vs/', target: '_self' },
       { text: 'bytebytego', link: '/bytebytego' },
       { text: 'IDEA', link: '/IDEA' },
+      { text: '关于', link: '/about' },
     ],
     sidebar: { '/blog/': blogSidebar },
     outline: { level: [2, 3], label: '本页目录' },
@@ -97,7 +107,11 @@ export default defineConfig({
     returnToTopLabel: '回到顶部',
     search: { provider: 'local' },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/duhongming1990' },
+      { icon: 'github', link: 'https://github.com/duhongming1990', ariaLabel: 'GitHub' },
+      { icon: brand(siCsdn), link: 'https://blog.csdn.net/sinat_15906013', ariaLabel: 'CSDN' },
+      { icon: brand(siSinaweibo), link: 'https://weibo.com/u/2722951993', ariaLabel: '微博' },
+      { icon: brand(siBilibili), link: 'https://space.bilibili.com/95736589', ariaLabel: '哔哩哔哩' },
+      { icon: brand(siWechat), link: 'https://mp.weixin.qq.com/s/pHWh1347Q-FHs8yB76TesA', ariaLabel: '微信公众号' },
     ],
     footer: {
       message: `本站源码：<a href="${siteRepo}">duhongming1990.github.io</a> · 文章源码：<a href="${blogRepo}">blog</a>`,
