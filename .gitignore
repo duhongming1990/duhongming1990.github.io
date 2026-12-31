@@ -1,5 +1,12 @@
-# Python virtual env
-.venv/
+# dependencies and build output
+node_modules/
+_site/
+.vitepress/cache/
+.vitepress/dist/
 
-# MkDocs build output
+# the blog repository, checked out here by CI or for a local run
+blog/
+
+# leftovers of the MkDocs setup this site used before VitePress
+.venv/
 site/

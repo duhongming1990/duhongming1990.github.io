@@ -1,0 +1,14 @@
+{
+  "name": "duhongming1990-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun scripts/build.ts --dev",
+    "build": "bun scripts/build.ts",
+    "preview": "bunx --bun vitepress preview _site --port 4173"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "vue": "3.5.48"
+  }
+}

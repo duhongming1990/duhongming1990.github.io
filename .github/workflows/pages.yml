@@ -1,0 +1,115 @@
+# Builds https://duhongming1990.github.io/ and publishes it to GitHub Pages:
+# this repository's pages (docs/) and the articles of duhongming1990/blog, which
+# are checked out and staged at build time (scripts/site.ts). No article is ever
+# committed here.
+name: Pages
+
+on:
+  push:
+    # `rebuild` is the instant-rebuild hook: a workflow in the blog repository can
+    # push an empty commit to it (deploy key) instead of waiting for the poll.
+    branches: [main, rebuild]
+  # Fallback poll while the blog repository has no way to trigger this workflow:
+  # a run rebuilds only when the blog's newest commit is not what the site was
+  # built from (see the check job). No secret is needed for that.
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a queued run is never cancelled mid-publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  BUN_VERSION: "1.5.0"
+  BLOG_REPO: duhongming1990/blog
+  BLOG_REF: main
+  SITE_ORIGIN: https://duhongming1990.github.io
+
+jobs:
+  check:
+    name: check for blog changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # Pushes and manual runs always rebuild; only the poll compares.
+          if [ "$EVENT" != "schedule" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          wanted="blog@$(gh api "repos/$BLOG_REPO/commits/$BLOG_REF" --jq .sha)"
+          # Pages caches files for 10 minutes: ask for a fresh copy so a deploy that
+          # just finished is not mistaken for an old one.
+          deployed=$(curl -fsS -H 'Cache-Control: no-cache' "$SITE_ORIGIN/source.txt?t=$(date +%s)" || true)
+          echo "wanted=$wanted deployed=$deployed"
+          if [ "$wanted" = "$deployed" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    name: build
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check out duhongming1990/blog (article source)
+        uses: actions/checkout@v7
+        with:
+          repository: duhongming1990/blog
+          ref: main
+          path: blog
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v10
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      # Taken from the checkout before the build, so a commit that lands while the
+      # build runs is not recorded as published: the next poll sees it and rebuilds.
+      - name: Fingerprint the blog source
+        run: echo "blog@$(git -C blog rev-parse HEAD)" > "$RUNNER_TEMP/source.txt"
+
+      - run: bun install --frozen-lockfile
+      - name: Build the site and the blog articles
+        run: bun run build --blog=blog
+
+      - name: Record what the site was built from
+        run: cp "$RUNNER_TEMP/source.txt" _site/source.txt
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # publish the artifact
+      id-token: write # prove the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
